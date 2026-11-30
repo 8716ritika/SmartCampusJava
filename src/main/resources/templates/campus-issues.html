@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Issues | Smart Campus</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7f5;
+            color: #26352a;
+        }
+
+        header {
+            background: #73b884;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header a {
+            color: #26352a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            color: #657268;
+            margin: 10px 0 25px;
+        }
+
+        .form-card, .issue-list {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px #0000000d;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5ded6;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #73b884;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .message {
+            color: #438d55;
+            margin: 15px 0;
+        }
+
+        .issue-item {
+            padding: 17px 0;
+            border-bottom: 1px solid #e5e9e5;
+        }
+
+        .issue-item:last-child {
+            border-bottom: none;
+        }
+
+        .issue-item p {
+            margin-top: 8px;
+            color: #657268;
+            line-height: 1.5;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 10px;
+            background: #fff1d6;
+            color: #855d15;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            background: #26352a;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛠️ Campus Issues</h1>
+    <a href="/dashboard">← Back to Dashboard</a>
+</header>
+
+<main>
+
+    <h2>Report a Campus Issue</h2>
+    <p class="intro">
+        Help improve our campus by reporting problems.
+    </p>
+
+    <div class="form-card">
+
+        <h3>Submit a Report</h3>
+
+        <p class="message"
+           th:if="${message}"
+           th:text="${message}"></p>
+
+        <form action="/report-issue" method="post">
+
+            <label for="title">Issue Title</label>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="Example: Broken classroom fan"
+                required
+            >
+
+            <label for="description">Description</label>
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Describe the problem..."
+                required
+            ></textarea>
+
+            <label for="location">Location</label>
+            <input
+                type="text"
+                id="location"
+                name="location"
+                placeholder="Example: Block C, Room 204"
+                required
+            >
+
+            <button type="submit">Submit Issue</button>
+
+        </form>
+
+    </div>
+
+    <div class="issue-list">
+
+        <h3>Reported Issues</h3>
+
+        <div th:if="${#lists.isEmpty(issues)}">
+            <p class="intro">No issues have been reported yet.</p>
+        </div>
+
+        <div class="issue-item" th:each="issue : ${issues}">
+
+            <h4 th:text="${issue.title}">Issue title</h4>
+
+            <p th:text="${issue.description}">
+                Issue description
+            </p>
+
+            <p>
+                Location:
+                <span th:text="${issue.location}"></span>
+            </p>
+
+            <span class="status" th:text="${issue.status}">
+                Pending
+            </span>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>Thapar University, Patiala | Smart Campus © 2026</p>
+</footer>
+
+</body>
+</html>

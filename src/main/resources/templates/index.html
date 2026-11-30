@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7f5;
+            color: #26352a;
+        }
+
+        header {
+            background: #73b884;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        header p {
+            margin-top: 5px;
+        }
+
+        .login-link {
+            background: white;
+            color: #26352a;
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px 45px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #657268;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+            padding: 20px 8% 65px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px #0000000d;
+            border-top: 5px solid #73b884;
+        }
+
+        .feature-card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #657268;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .feature-card a {
+            display: inline-block;
+            background: #73b884;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            background: #26352a;
+            color: white;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>Smart Campus</h1>
+            <p>Your campus, made smarter.</p>
+        </div>
+
+        <a class="login-link" href="/login">Student Login</a>
+    </header>
+
+    <section class="hero">
+        <h2>Welcome to Smart Campus</h2>
+        <p>
+            One platform to make your campus experience
+            easier, smarter, and more connected.
+        </p>
+    </section>
+
+    <section class="features">
+
+        <div class="feature-card">
+            <div class="icon">📚</div>
+            <h3>Smart Library</h3>
+            <p>Explore library seats and manage your seat bookings.</p>
+            <a href="/library">Explore Library</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🛠️</div>
+            <h3>Campus Issues</h3>
+            <p>Report campus problems and follow their status.</p>
+            <a href="/campus-issues">Report an Issue</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🔎</div>
+            <h3>Lost &amp; Found</h3>
+            <p>Report lost items or help someone find their belongings.</p>
+            <a href="/lost-found">Explore Lost &amp; Found</a>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>Thapar University, Patiala</p>
+        <p>Smart Campus © 2026</p>
+    </footer>
+
+</body>
+</html>

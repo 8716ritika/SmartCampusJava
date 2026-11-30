@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Smart Campus</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7f5;
+            color: #26352a;
+        }
+
+        header {
+            background: #73b884;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 26px;
+        }
+
+        header p {
+            margin-top: 5px;
+        }
+
+        .logout {
+            background: white;
+            color: #26352a;
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .welcome {
+            padding: 45px 8% 25px;
+        }
+
+        .welcome h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #657268;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+            padding: 20px 8% 60px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            border-top: 5px solid #73b884;
+            box-shadow: 0 4px 15px #0000000d;
+        }
+
+        .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #657268;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #73b884;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            background: #26352a;
+            color: white;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>Smart Campus</h1>
+            <p>Student Dashboard</p>
+        </div>
+
+        <a class="logout" href="/logout">Logout</a>
+    </header>
+
+    <section class="welcome">
+        <h2>
+            Welcome,
+            <span th:text="${student.name}">Student</span>!
+        </h2>
+
+        <p>What would you like to do today?</p>
+    </section>
+
+    <section class="features">
+
+        <div class="card">
+            <div class="icon">📚</div>
+            <h3>Smart Library</h3>
+            <p>Explore library seats and manage your seat bookings.</p>
+            <a href="/library">Open Library</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🛠️</div>
+            <h3>Campus Issues</h3>
+            <p>Report campus problems and track their status.</p>
+            <a href="/campus-issues">Open Campus Issues</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔎</div>
+            <h3>Lost &amp; Found</h3>
+            <p>Report lost items or help someone find their belongings.</p>
+            <a href="/lost-found">Open Lost &amp; Found</a>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>Thapar University, Patiala</p>
+        <p>Smart Campus © 2026</p>
+    </footer>
+
+</body>
+</html>
